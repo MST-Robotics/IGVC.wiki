@@ -6,7 +6,7 @@ The instructions on this page assume you will use Oracle VM VirtualBox with a Ub
 
 You can use some other virtualization software, as long as it works with the same version of Ubuntu that we're using. 
 
-The same instructions also apply if you're installing Ubuntu directly on your hardware, starting from [Step 2: Installing Ubuntu](#step2)
+The same instructions also apply if you're installing Ubuntu directly on your hardware, starting from [Step 2: Installing Ubuntu](#step-2-installing-ubuntu)
 
 A pre-prepared version of this image can be downloaded directly from the lab's shared folder.
 
@@ -17,11 +17,23 @@ A pre-prepared version of this image can be downloaded directly from the lab's s
 
 ## Step 1: Setting up the VirtualBox virtual machine
 
-Start VirtualBox, then click "New" on the toolbar to create a new virtual machine. You can name the virtual machine anything you like; for this guide we will name it "Ubuntu 14.04 ROS". Select "Linux" for Type, and "Ubuntu (64-bit)" for Version.
+Start VirtualBox, then click "New" on the toolbar to create a new virtual machine. 
 
+You can name the virtual machine anything you like; for this guide we will name it "Ubuntu 14.04 ROS". Select "Linux" for Type, and "Ubuntu (64-bit)" for Version. Click "Next".
 
+For memory size, you will likely need at least 4 GB (4096 MB) to be able to run ROS comfortably. If your computer has 10 GB or more of RAM, you might like to increase that limit to 5 or 6 GB, depending on your usage. If your computer has less than 8 GB of RAM, you can try using less than 4 GB memory, although the virtual machine performance might be a little slow. 
 
-## <a name="step2"></a>Step 2: Installing Ubuntu
+We will go with 4 GB for this guide. Click "Next" after specifying memory size.
+
+When asked about the hard drive, select "Create a virtual hard drive now" and click "Create".
+
+For hard drive file type, keep "VDI (VirtualBox Disk Image)" selected and click "Next".
+
+For storage on physical hard drive, keep the section on "Dynamically allocated" and click "Next".
+
+For file location and size, keep the default location selected, and pick 64 GB for the virtual hard drive size.  Click "Create" to finish creating the virtual machine.
+
+## Step 2: Installing Ubuntu
 
 
 [VBox]: https://www.virtualbox.org/
