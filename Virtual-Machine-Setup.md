@@ -35,6 +35,13 @@ For file location and size, keep the default location selected, and pick 64 GB f
 
 ## Step 2: Installing Ubuntu
 
+## Step 3: Installing ROS
+
+A great tutorial for installing ROS on Ubuntu can be found here: [ROS Installation][ROS].  It is suggested that you install the desktop-full version as this includes a lot of the extra packages that you will likely use in the future however if disk space is a constraint it is possible to install these packages later by hand.
+
+This repository is currently using the LTS distribution of ROS known as ROS indigo.  Please ensure that any documentation you use or follow applies to ROS indigo and also ensure that when installing new packages they are for ROS indigo (e.g. sudo apt-get install ros-**indigo**-joy).
+
 
 [VBox]: https://www.virtualbox.org/
 [Ubuntu]: http://www.ubuntu.com/download/desktop
+[ROS]: http://wiki.ros.org/indigo/Installation
