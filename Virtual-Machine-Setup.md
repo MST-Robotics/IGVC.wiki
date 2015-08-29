@@ -10,6 +10,8 @@ The same instructions also apply if you're installing Ubuntu directly on your ha
 
 A pre-prepared version of this image can be downloaded directly from the lab's shared folder.
 
+**Important:** This guide is provided with absolutely no guarantees; follow it at your own responsibility. Although we have done our best efforts to make sure the information in here is as complete, accurate, and up-to-date as possible, we do not claim that it is. By following this guide, you agree that you are doing so at your own risk, and assume full responsibility for any possible outcome.
+
 ## Step 0: Prerequisites
 
 * Download and install [Oracle VM VritualBox][VBox]
