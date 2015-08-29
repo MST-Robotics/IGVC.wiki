@@ -41,7 +41,7 @@ In VirtualBox, start the virtual machine that you created in the previous step. 
 
 Once the virtual machine starts up, you will get a welcome screen with an option to "Try Ubuntu" or "Install Ubuntu". Select "Install Ubuntu".
 
-Click "Continue" on the "Preparing to install Ubuntu" screen. Don't worry if it says you are not connected to the internet, this will be fixed later.
+Click "Continue" on the "Preparing to install Ubuntu" screen.
 
 For "Installation type", leave "Erase disk and install Ubuntu" selected, and everything else unchecked. Click 
 "Install Now". You will get a confirmation message; click "Continue".
