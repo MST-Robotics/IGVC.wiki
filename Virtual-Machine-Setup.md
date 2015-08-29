@@ -56,7 +56,15 @@ We will also select "Log in automatically" to skip the login screen, but you mig
 
 When you are done specifying this information, click "Continue" to start the installation procedure.
 
-When installation is done, you will get a dialog asking you to restart to begin using the new installation. Click "Restart Now" and proceed to the next step.
+When installation is done, you will get a dialog asking you to restart to begin using the new installation. Click "Restart Now" and wait for the virtual machine to restart.
+
+Once Ubuntu starts up in the virtual machine, you'll notice that the screen is too small. To fix that, you need to install the VirtualBox Guest Additions. In the VirtualBox window (outside the virtual machine), go to the "Devices" menu and select "Insert Guest Additions CD Image...".
+
+This will give you a message in Ubuntu asking whether you want to allow the installation disc to run. Select "Run" and type your password to allow this administrative action. The Guest Additions installation should now start, and you will see some messages, and when it's done it will print the message "Press Return to close this window...". Press Return and restart Ubuntu one more time. 
+
+To restart Ubuntu, go to the top-right corner of the virtual machine screen, click the gear icon there, and select "Shut down..." then select the "Restart" icon on the left side of the window that appears.
+
+When Ubuntu restarts, your virtual machine should be resizing to fill the entire window now, and you can proceed to the next step.
 
 ## Step 3: Installing ROS
 
