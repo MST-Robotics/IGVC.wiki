@@ -35,6 +35,27 @@ For file location and size, keep the default location selected, and pick 64 GB f
 
 ## Step 2: Installing Ubuntu
 
+In VirtualBox, start the virtual machine that you created in the previous step. When asked for a startup disk to use, browse for the Ubuntu installation image that you downloaded earlier.
+
+Once the virtual machine starts up, you will get a welcome screen with an option to "Try Ubuntu" or "Install Ubuntu". Select "Install Ubuntu".
+
+Click "Continue" on the "Preparing to install Ubuntu" screen. Don't worry if it says you are not connected to the internet, this will be fixed later.
+
+For "Installation type", leave "Erase disk and install Ubuntu" selected, and everything else unchecked. Click 
+"Install Now". You will get a confirmation message; click "Continue".
+
+When asked to select the timezone, you will typically want to select Chicago (which represents Central time). However, this should only affect the time display in your system anyway. Click "Continue" after you've selected the appropriate timezone.
+
+Leave the default Keyboard layout selection of "English (US)" and click "Continue".
+
+On the next screen, you are asked for your name and login information. For this guide, we will use "Ubuntu ROS" as the name, "ubuntu" as the username, and "opencv" as the password (without the quotes). You can (and probably should) use different values for your own installation.
+
+We will also select "Log in automatically" to skip the login screen, but you might prefer not to do that for your own setup.
+
+When you are done specifying this information, click "Continue" to start the installation procedure.
+
+When installation is done, you will get a dialog asking you to restart to begin using the new installation. Click "Restart Now" and proceed to the next step.
+
 ## Step 3: Installing ROS
 
 A great tutorial for installing ROS on Ubuntu can be found here: [ROS Installation][ROS].  It is suggested that you install the desktop-full version as this includes a lot of the extra packages that you will likely use in the future however if disk space is a constraint it is possible to install these packages later by hand.
