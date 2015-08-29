@@ -73,6 +73,26 @@ A great tutorial for installing ROS on Ubuntu can be found here: [ROS Installati
 This repository is currently using the LTS distribution of ROS known as ROS indigo.  Please ensure that any documentation you use or follow applies to ROS indigo and also ensure that when installing new packages they are for ROS indigo (e.g. sudo apt-get install ros-**indigo**-joy).
 
 
+## Step 4: Cloning the Git repository
+
+Press Ctrl+Alt+T in Ubuntu to open a terminal. This will start the terminal in your home directory.
+
+If you haven't already done so, create a directory called "workspace" under your home directory by using the command "mkdir workspace". Go into the workspace directory by using the command "cd workspace".
+
+In your workspace directory, use the git clone command to clone the git repository that contains the code you are working on. For example, to clone the IGVC code repository, you can use the command "git clone https://github.com/MST-Robotics/IGVC.git".
+
+
+## Step 5: Installing Eclipse IDE
+
+Follow the instructions for [Oracle Java Installation][JDK] to install the Java runtime required for Eclipse.
+
+After you finish doing that, you can follow [these instructions on the ROS Wiki][Eclipse] to download and configure Eclipse to work with ROS.
+
+If you follow the above instructions, you should be able to start Eclipse and import the ROS project into your workspace. You will then be able to edit the code and build the project, all from within Eclipse.
+
+
 [VBox]: https://www.virtualbox.org/
 [Ubuntu]: http://www.ubuntu.com/download/desktop
 [ROS]: http://wiki.ros.org/indigo/Installation
+[JDK]: http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
+[Eclipse]: http://wiki.ros.org/IDEs#Eclipse
