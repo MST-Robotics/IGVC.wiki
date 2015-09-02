@@ -15,6 +15,7 @@ A pre-prepared version of this image can be downloaded directly from the lab's s
 ## Step 0: Prerequisites
 
 * Download and install [Oracle VM VritualBox][VBox]
+  * You may also need the Virtual box extension pack for additional features such as usb support. 
 * Download the [Ubuntu 14.04.3 LTS Desktop 64-bit][Ubuntu] image
 
 ## Step 1: Setting up the VirtualBox virtual machine
