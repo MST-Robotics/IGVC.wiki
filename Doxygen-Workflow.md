@@ -42,6 +42,17 @@ So now you know who to run doxygen generation to create the html files for doxyg
 
 You should notice that all Doxygen comment blocks in this style start with a /** with each line after having a * and ending in */, IDEs like Eclipse will typically take care of this for you if you format code blocks in that fasion, so if you add a new line of documentation in between a /** and a */ it will automatically add a *.
 
+Additionally, same line commands with @, for example commands like @brief (a "brief" description of the subject of the comment) start with @ for our standard. 
 
+Typically the majority of the doxygen commenting you will do will look like this:
 
-https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html
+     /**
+     * @brief The twist publisher
+     *
+     * This ros publisher will be responsible for publishing the twist message which will eventually be sent to the
+     * robot's motor controllers.
+     */
+
+where each of these comments is placed above a function, class, or variable. However doxygen offers more specific commands like @var, and @param for descriptions of variables and parameters for functions. 
+
+To learn more about the functionality of Doxygen comments look here https://www.stack.nl/~dimitri/doxygen/manual/docblocks.html
