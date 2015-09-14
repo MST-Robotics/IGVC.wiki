@@ -36,9 +36,9 @@ So now you know how to run doxygen generation to create the html files for doxyg
      * @brief The class which converts joy messages to twist
      *
      * This class will act as a way to take controller inputs and output them to a format which is usable by the robot.  It
-    * is currently setup to accept joy messages and output them as a twist message which only sets the linear.x and
-    * angular.z velocities.
-    */
+     * is currently setup to accept joy messages and output them as a twist message which only sets the linear.x and
+     * angular.z velocities.
+     */
 
 You should notice that all Doxygen comment blocks in this style start with a /** with each line after having a * and ending in */, IDEs like Eclipse will typically take care of this for you if you format code blocks in that fashion, so if you add a new line of documentation in between a /** and a */ it will automatically add a *.
 
