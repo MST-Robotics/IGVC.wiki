@@ -12,8 +12,9 @@ Once you have downloaded the file, open the terminal next input
 
 Note, you may need to change this link to the file name you downloaded
 
-`tar -xvf arduino-1.6.5-r5-linux64.tar.xz
-sudo mv arduino-1.6.5-r5 /opt`
+`tar -xvf arduino-1.6.5-r5-linux64.tar.xz`
+
+`sudo mv arduino-1.6.5-r5 /opt`
 
 Next you will need to install openjdk-7-jre
 
@@ -22,20 +23,27 @@ Next you will need to install openjdk-7-jre
  Now that arduino has successfully been installed we need to create a short-cut to fun this file
 You can use whatever editor you want to create this, but you will need to create a file in on the desktop
 
-`cd ~/Desktop
+`cd ~/Desktop`
+
 `nano arduino.desktop`
 
 then copy and paste this code into the file.
-`!usr/bin/env xdg-open
+
+!usr/bin/env xdg-open
 
 [Desktop Entry]
+
 Version=1.0
+
 Type=Application
+
 Terminal=false
+
 Exec=/opt/arduino-1.6.5-r5/arduino
+
 Name=arduino.desktop
+
 Icon=~/Desktop
-`
 
 Save this file, and then you need to make it executable
 
