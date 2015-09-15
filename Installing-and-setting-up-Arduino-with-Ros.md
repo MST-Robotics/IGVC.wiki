@@ -29,21 +29,15 @@ You can use whatever editor you want to create this, but you will need to create
 
 then copy and paste this code into the file.
 
-!usr/bin/env xdg-open
+`!usr/bin/env xdg-open`
 
-[Desktop Entry]
-
-Version=1.0
-
-Type=Application
-
-Terminal=false
-
-Exec=/opt/arduino-1.6.5-r5/arduino
-
-Name=arduino.desktop
-
-Icon=~/Desktop
+`[Desktop Entry]`
+`Version=1.0`
+`Type=Application`
+`Terminal=false`
+`Exec=/opt/arduino-1.6.5-r5/arduino`
+`Name=arduino.desktop`
+`Icon=~/Desktop`
 
 Save this file, and then you need to make it executable
 
