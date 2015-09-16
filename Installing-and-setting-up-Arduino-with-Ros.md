@@ -52,3 +52,9 @@ Save this file, and then you need to make it executable
 Congratulations, When you click on the icon from the desktop, it should open into the arduino IDE
 
 Setting Arduino up to run with ROS
+
+Follow the instructions at this link to get ROS properly working with Arduino, the only thing you will need to note, is that if using Arduino IDE(1.0.5), the folder created is indeed called sketchbook, however when using Arduino IDE(1.6.5) the folder that was created was called Arduino. This will become necessary later on in the link below.
+
+http://wiki.ros.org/rosserial_arduino/Tutorials/Arduino%20IDE%20Setup
+
+Thats it, You should be ready to go
