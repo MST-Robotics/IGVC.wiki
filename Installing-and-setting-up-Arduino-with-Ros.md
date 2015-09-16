@@ -1,11 +1,13 @@
 **1. Installing the Arduino IDE**
 
-If you would like to use the older version of Arudino (1.0.5) you can do so by going through the Ubuntu Software Center, or you can do so form the terminal using the command 
+Please note that you only need to complete either a or b, not both.
+
+1a. If you would like to use the older version of Arudino (1.0.5) you can do so by going through the Ubuntu Software Center, or you can do so form the terminal using the command 
 
 `sudo apt-get install arduino`
 
-If you would like to install the newer version(1.6.5) then you can follow these instructions:
-Start by going to arduino.cc/en/main/software and downloading the latest version from the website, make sure you select the correct version, 32 bit or 64 bit. 
+1b. If you would like to install the newer version(1.6.5) then you can follow these instructions:
+Start by going to https://www.arduino.cc/en/Main/Software and downloading the latest version from the website, make sure you select the correct version, 32 bit or 64 bit. 
 Once you have downloaded the file, open the terminal next input
 
 `cd ~/Downloads`
