@@ -22,34 +22,14 @@ Next you will need to install openjdk-7-jre
 
 `sudo apt-get install openjdk-7-jre`
 
- Now that arduino has successfully been installed we need to create a short-cut to fun this file
-You can use whatever editor you want to create this, but you will need to create a file in on the desktop
+Now we need to be able to run it with a desktop icon. Navigate into the Arduino folder
 
-`cd ~/Desktop`
+`cd /opt/arduino-1.6.5-r5/`
 
-`nano arduino.desktop`
+Then you will need to change the permissions and run the install.sh file
 
-then copy and paste this code into the file.
-
-`!usr/bin/env xdg-open`
-
-`[Desktop Entry]`
-
-`Version=1.0`
-
-`Type=Application`
-
-`Terminal=false`
-
-`Exec=/opt/arduino-1.6.5-r5/arduino`
-
-`Name=arduino.desktop`
-
-`Icon=~/Desktop`
-
-Save this file, and then you need to make it executable
-
-`chmod +x arduino.desktop`
+`chmod +x install.sh`
+`./install.sh` 
 
 Congratulations, When you click on the icon from the desktop, it should open into the arduino IDE
 
