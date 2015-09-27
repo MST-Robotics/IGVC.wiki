@@ -29,6 +29,7 @@ Now we need to be able to run it with a desktop icon. Navigate into the Arduino 
 Then you will need to change the permissions and run the install.sh file
 
 `chmod +x install.sh`
+
 `./install.sh` 
 
 Congratulations, When you click on the icon from the desktop, it should open into the arduino IDE
