@@ -120,6 +120,7 @@ The algorithm is as follows:
 
       function initialize()
 	  rhs(start) = 0
+          g(start) = INF
 	  key_pair.k1 = hueristic(start)
 	  key_pair.k2 = 0
 	  PQ.add(start, key_pair)
@@ -159,4 +160,7 @@ The algorithm is as follows:
 		  
 Psuedo code slightly modified from Sven Koeng, Maxim Likhachev, and David Furcy's Lifelong Planning A* paper(2002). 	  
 
+The basic overview of the algorithm is very similar, but there are a few key differences.  One major difference is RHS value consideration of consistency (whether g(x) <, > or = to rhs(x)), another is the use of a key with two variables, this will be expanded upon later, but it is important to prioritize heuristic distances vs rhs value when deciding node priority. The steps are as follows
+
+Step 1: initialize the starting rhs value and g value (distance so far to current point along path from start to goal) for starting index to 0.  Initialize the priority queue and add the starting vertex with the approiate key
    
