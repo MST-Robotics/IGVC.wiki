@@ -6,7 +6,7 @@ In this section we will go over pathfinding for our robot, and in particular how
 
 Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, an algorithm which finds the shortest path from one vertex to all other vertices in a **graph** ( a collection of connected points called vertices (V) related by connections known as edges (E)) Dijkstras algorithm, with out any major modifications will run in O(V^2) time, not horrible for finding the shortest path from one point to every other.  The psuedo code for Dijkstras is as follows:
 
-  function Dijkstra(Graph[], source):
+   function Dijkstra(Graph[], source):
 
       dist[source] = 0                       // Distance from source to source
       parents[source] = undefined               // Previous node in optimal path initialization
@@ -33,7 +33,7 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
 
       return dist[], prev[]
 
-  end function
+   end function
   
 
 
