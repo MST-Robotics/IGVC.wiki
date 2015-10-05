@@ -157,6 +157,6 @@ The algorithm is as follows:
 		  update the edge cost cost_from(u, v)
 		  updatevertex(v)
 		  
-		  
+Psuedo code slightly modified from Sven Koeng, Maxim Likhachev, and David Furcy's Lifelong Planning A* paper(2002). 	  
 
    
