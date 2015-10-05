@@ -10,7 +10,7 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
 
         dist[source] = 0                  // Distance from source to source
         parents[source] = undefined            
-        PQ.add(source, dist)
+        PQ.add(source, dist[source])
 
         while PQ is not empty:
           u = PQ.pop()  // Source node in first case
@@ -56,7 +56,7 @@ The psuedo code for A* is as follows.
         g_score[start] = 0                  // Distance from source to source
         f_score[start] = g_score[start] + heuristic(start, goal)
         parents[start] = undefined            
-        openQ.add(start, dist)
+        openQ.add(start, f_score[start])
 
         while openQ is not empty:
           u = openQ.pop()  // Source node in first case
@@ -71,23 +71,25 @@ The psuedo code for A* is as follows.
                   parents[v] = u
                   if v is in openQ
                       openQ.remove(v)
-                  openQ.add(v, path_cost)
+                  openQ.add(v, f_score[v])
               end if
           end for
           closedList.push(u)
         end while
 
-        return dist[], parents[]
+        return g_score[], parents[]
 
     end function
     function reconstruct_path(graph[], parents[],current)
     total_path.add(graph[current])
     while current in parents[]:
-        current := parents[current]
+        current = parents[current]
         total_path.append(current)
     return total_path
 
-Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm 
+Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm. The algorithm follows Dijkstra's with slight modifications of A: stopping once the goal has been found, and B: implementing an additional weight to the priority queue with the heuristic, as explained above, instead of merely using distance costs, f_score, distance cost + heuristic prediction is factored in.  In addition, a new function that takes in the parents[] array, reconstruct_path, creates a new path by using the goal with the previous shortest path parent. 
+
+
 
 
 
