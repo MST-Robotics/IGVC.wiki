@@ -9,8 +9,8 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
      function Dijkstra(Graph[], source):
 
         dist[source] = 0                  // Distance from source to source
-        parents[v] = undefined            
-        PQ.add(v, dist)
+        parents[source] = undefined            
+        PQ.add(source, dist)
 
         while PQ is not empty:
           u = PQ.pop()  // Source node in first case
@@ -20,7 +20,8 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
               if path_cost < dist[v]:               // A shorter path to v has been found
                   dist[v] = path_cost 
                   parents[v] = u
-                  PQ.remove(v)
+                  if v is in PQ
+                      PQ.remove(v)
                   PQ.add(v, path_cost)
               end if
           end for
@@ -55,25 +56,39 @@ The psuedo code for A* is as follows.
         g_score[start] = 0                  // Distance from source to source
         f_score[start] = g_score[start] + heuristic(start, goal)
         parents[start] = undefined            
-        PQ.add(start, dist)
+        openQ.add(start, dist)
 
-        while PQ is not empty:
-          u = PQ.pop()  // Source node in first case
-           
+        while openQ is not empty:
+          u = openQ.pop()  // Source node in first case
+          if u = goal
+              return
+          
           for each neighbor v of u:           // where v is still in PQ.
-              path_cost = dist[u] + cost(u, v)      // determined by edge length and weight
+              path_cost = g_score[u] + cost(u, v)      // determined by edge length and weight
               if path_cost < dist[v]:               // A shorter path to v has been found
-                  dist[v] = path_cost 
+                  g_score[v] = path_cost
+                  f_score[v] = g_score[v] + heuristic(v, goal)
                   parents[v] = u
-                  PQ.remove(v)
-                  PQ.add(v, path_cost)
+                  if v is in openQ
+                      openQ.remove(v)
+                  openQ.add(v, path_cost)
               end if
           end for
+          closedList.push(u)
         end while
 
         return dist[], parents[]
 
     end function
+    function reconstruct_path(graph[], parents[],current)
+    total_path.add(graph[current])
+    while current in parents[]:
+        current := parents[current]
+        total_path.append(current)
+    return total_path
+
+Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm 
+
 
 
    
