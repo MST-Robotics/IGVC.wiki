@@ -8,17 +8,10 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
 
      function Dijkstra(Graph[], source):
 
-        dist[source] = 0                       // Distance from source to source
-        parents[source] = undefined               // Previous node in optimal path initialization
-        PQ.add(source, dist[source])
-        for each vertex v in Graph:  // Initialization
-           if v ≠ source:           // Where v has not yet been removed from Q (unvisited nodes)
-              dist[v] = infinity             // Unknown distance function from source to v
-              parents[v] = undefined            // Previous node in optimal path from source
-          end if 
-          add PQ.add(v, dist[v])               // All nodes initially in Q (unvisited nodes)
-        end for
-      
+        dist[source] = 0                  // Distance from source to source
+        parents[v] = undefined            
+        PQ.add(v, dist)
+
         while PQ is not empty:
           u = PQ.pop()  // Source node in first case
            
@@ -26,15 +19,30 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
               path_cost = dist[u] + cost(u, v)      // determined by edge length and weight
               if path_cost < dist[v]:               // A shorter path to v has been found
                   dist[v] = path_cost 
-                  prev[v] = u 
+                  parents[v] = u
+                  PQ.remove(v)
+                  PQ.add(v, path_cost)
               end if
           end for
         end while
 
-        return dist[], prev[]
+        return dist[], parents[]
 
     end function
   
+Slightly modified from wikipedia https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm.  The algorithm essentially works like this:
+
+step 1: initialize distance for source node in graph, initialize a PQ and add the source node to it
+
+step 2: take the pop off the item with the minimum distance in the priority queue, if empty return the set of distances calculated, and parents
+
+step 3: for each of the connected nodes still inside in the priority queue, calculate the path cost (cost so far and the cost from the parent node u to child v), if no more children return to step 2
+
+step 4: if the new cost calculated is smaller than the cost currently logged, remove that item from the priority queue if it exists, and add the node with the new key (path cost) and return to step 3
+
+
+
+
 
 
    
