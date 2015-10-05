@@ -32,13 +32,19 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
   
 Slightly modified from wikipedia https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm.  The algorithm essentially works like this:
 
-step 1: initialize distance for source node in graph, initialize a PQ and add the source node to it
+step 1: initialize distance for source node in graph, initialize a [priority queue](https://en.wikipedia.org/wiki/Priority_queue) (PQ) and add the source node to it
 
 step 2: take the pop off the item with the minimum distance in the priority queue, if empty return the set of distances calculated, and parents
 
 step 3: for each of the connected nodes still inside in the priority queue, calculate the path cost (cost so far and the cost from the parent node u to child v), if no more children return to step 2
 
 step 4: if the new cost calculated is smaller than the cost currently logged, remove that item from the priority queue if it exists, and add the node with the new key (path cost) and return to step 3
+
+Dijkstra's however, is not great for real time path-finding, IE path-finding required to be calculated continuously over the course of the runtime of a program with the possibility of new information given (such as autonomous navigation).  In order to be useful for real time applications, we will need to add more parameters to our function, adding a "destination" parameter and stopping computation will help, however the run time complexity remains the same, if your destination is far enough away, for example, if your source and destination are on opposite corners on a uniform weighted square grid, the above function would end up taking the same amount of time as the destination modified function. To significantly reduce the cost for real time applications, we can add another variable for the priority queue key, called a heuristic. 
+
+#A*
+
+A* is a modification of Dijkstra’s algorithm that in addition to the distance so far from previous nodes, takes into consideration something called a heuristic to determine which node to select for a path.  A hueristic is a 
 
 
 
