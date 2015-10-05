@@ -106,6 +106,57 @@ x'-INF->x
 
 If we go back and compare the RHS value to g(x) we will find that g(x) != rhs(x) where g(x) = A+B and rhs(x)= A + INF, this means node is **locally inconsistent**.
 
+There are two types of inconsistencies a node can take on.  A node can be **under consistent**, where g(x) < rhs(x), this is the case described above, where a new obstacle as been placed in the way. A node can also be **over consistent**, where g(x) > rhs(x) which means that perhaps a path was cleared between a parent and child node.
 
+
+
+The algorithm is as follows:
+
+     
+      function calculatekey(vertex v)
+	  key_pair.k1 = min(g(v), rhs(s) + hueristic(v, goal))
+	  key_pair.k2 = min(g(v), rhs(s))
+	  return key_pair
+
+      function initialize()
+	  rhs(start) = 0
+	  key_pair.k1 = hueristic(start)
+	  key_pair.k2 = 0
+	  PQ.add(start, key_pair)
+
+      function updatevertex(vertex u)
+	  if(u != start)
+	      rhs(u) = INF
+	      for(all predecesors of u, u')
+		  temp = g(u') + cost_from(u', u)
+		  if(rhs(u) > temp)
+		      rhs(u) = temp
+	  if(u in PQ)
+	      PQ.remove(u)
+	  if(g(u) != rhs(u))
+	      PQ.add(u, calculatekey(u))
+
+      function computeshortestpath()
+	  while(PQ.topkey < calculatekey(goal) or rhs(goal) != g(goal))
+	      u = PQ.pop()
+	      if(g(u) > rhs(u))
+		  g(u) = rhs(u)
+		  for all successors v of u
+		      updatevertex(v)
+	      else
+		  g(u) = INF
+		  for all successors v of u and u itself
+		      updatevertex(v)
+		      
+      function main()
+	  initialize()
+	  while(true)
+	      computeshortestpath()
+	      if edge costs change
+	      for all directed edges (u to v) which changed edge costs
+		  update the edge cost cost_from(u, v)
+		  updatevertex(v)
+		  
+		  
 
    
