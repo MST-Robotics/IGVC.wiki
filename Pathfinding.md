@@ -15,7 +15,7 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
         while PQ is not empty:
           u = PQ.pop()  // Source node in first case
            
-          for each neighbor v of u:           // where v is still in Q.
+          for each neighbor v of u:           // where v is still in PQ.
               path_cost = dist[u] + cost(u, v)      // determined by edge length and weight
               if path_cost < dist[v]:               // A shorter path to v has been found
                   dist[v] = path_cost 
@@ -44,7 +44,9 @@ Dijkstra's however, is not great for real time path-finding, IE path-finding req
 
 #A*
 
-A* is a modification of Dijkstra’s algorithm that in addition to the distance so far from previous nodes, takes into consideration something called a heuristic to determine which node to select for a path.  A hueristic is a 
+A* is a modification of Dijkstra’s algorithm that in addition to the distance so far from previous nodes, takes into consideration something called a heuristic to determine which node to select for a path.  A heuristic in our case is an additional piece of information that takes inconsideration some sort of estimation of the path from node A to B before we've reached our goal, for example, in a square grid we may choose to traverse paths in the direction closest to the straight line path from the current node to the goal.  In Dijkstra's, path cost was merely the cost so far to go to the current node, in A* it changes to g(x), the current cost of getting to the given node, + h(x), the cost of getting to that node plus the heuristic function.  In the previous example for a heuristic, an example of h(x) might be h(x) = sqrt((x2-x1)^2 + (y2 + y1)^2)(C), where x1 and y1 are the current node coordinates and x2 and y2 are the goal node coordinates and C is some constant to multiply the distance formula by to modify its bias (how much the heuristic influences its nodes priority key in the priority queue). 
+
+The psuedo code for A* is as follows. 
 
 
 
