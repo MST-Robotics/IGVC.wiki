@@ -50,7 +50,30 @@ The psuedo code for A* is as follows.
 
 
 
+     function Astar(Graph[], start, goal):
 
+        g_score[start] = 0                  // Distance from source to source
+        f_score[start] = g_score[start] + heuristic(start, goal)
+        parents[start] = undefined            
+        PQ.add(start, dist)
+
+        while PQ is not empty:
+          u = PQ.pop()  // Source node in first case
+           
+          for each neighbor v of u:           // where v is still in PQ.
+              path_cost = dist[u] + cost(u, v)      // determined by edge length and weight
+              if path_cost < dist[v]:               // A shorter path to v has been found
+                  dist[v] = path_cost 
+                  parents[v] = u
+                  PQ.remove(v)
+                  PQ.add(v, path_cost)
+              end if
+          end for
+        end while
+
+        return dist[], parents[]
+
+    end function
 
 
    
