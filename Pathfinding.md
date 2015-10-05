@@ -89,7 +89,22 @@ The psuedo code for A* is as follows.
 
 Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm. The algorithm follows Dijkstra's with slight modifications of A: stopping once the goal has been found, and B: implementing an additional weight to the priority queue with the heuristic, as explained above, instead of merely using distance costs, f_score, distance cost + heuristic prediction is factored in.  In addition, a new function that takes in the parents[] array, reconstruct_path, creates a new path by using the goal with the previous shortest path parent. 
 
+But what happens with A* graphs that can change through out the life time of the program (for example, an obstacle has been suddenly put in a robots way)? In order to deal with this we need to introduce a new concept, a RHS value. 
 
+#Life Long Planning A*
+
+Life long planning is a modification of A* by taking into effect a new concept around distances from parent to child nodes.  This value, the RHS value or right hand side value, is essentially only a different conceptualisation of the distance so far to a parent node, and the distance between a parent and a child. With RHS we introduce the new idea of **inconsistencies**.  The idea is that g(x) = path_cost_parent + cost_from_parent_to_x, and rhs(x) = g(x') + cost_from_parent_to_x, where x' is the parent and should be the pas cost parent. In most situations rhs(x) = g(x) and there for is **locally consistent**, but if the path changes dynamically? 
+
+here is an example situation
+   
+x'--B-->x
+g(x') = A, g(x)= A + B, where B is the edge cost
+
+say we change the edge cost B in between x' and x to be infinity, IE the path is blocked. 
+
+x'-INF->x
+
+If we go back and compare the RHS value to g(x) we will find that g(x) != rhs(x) where g(x) = A+B and rhs(x)= A + INF, this means node is **locally inconsistent**.
 
 
 
