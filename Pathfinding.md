@@ -180,10 +180,71 @@ LPA* however, while fixing some of the problems of Dijkstra's and A*, is not a v
 
 #Dstar lite
 
-Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of LPA*, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating huerstics for each time edges change, hueristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
+Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of LPA*, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating heuristics for each time edges change, heuristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
 
-Below is the psuedo code for the algorithm
+Below is the pseudo code for the algorithm
 
+    function calculatekey(vertex v)
+        key_pair.k1 = min(g(v), rhs(s) + hueristic(start, s) + Km)
+        key_pair.k2 = min(g(v), rhs(s))
+        return key_pair
+
+    function initialize()
+        Km = 0;
+        rhs(goal) = 0
+        g(goal) = INF
+        PQ.add(goal, calculatekey(goal))
+
+    function updatevertex(vertex u)
+        if(u != goal)
+            rhs(u) = INF
+            for(all successors of u, s')
+                temp = g(s') + cost_from(u, s')
+                if(rhs(u) > temp)
+                    rhs(u) = temp
+        if(u in PQ)
+            PQ.remove(u)
+        if(g(u) != rhs(u))
+            PQ.add(u, calculatekey(u))
+
+    function computeshortestpath()
+        while(PQ.topkey < calculatekey(start) or rhs(start) != g(start)) // top key < goal key, or goal not consistent
+            Kold = PQ.topkey
+            u = PQ.pop()
+            if(Kold < calculatekey(u))
+                PQ.add(u, calculatekey(u))
+            else if(g(u) > rhs(u))
+                g(u) = rhs(u)
+                for all predecessors u' of u
+                    updatevertex(u)
+            else
+                g(u) = INF
+                for all predecesors u' of u and u itself
+                    updatevertex(u)
+		      
+    function main()
+        start_last = start
+        initialize()
+        computeshortestpath()
+        while(start != goal)
+            //if g(start) = INF, no known path
+            start = arg INF 
+            for(all successors of start, s')
+                temp = g(s') + cost_from(start, s')
+                if(start > temp)
+                    start = temp
+            move to start
+            scan graph for changed edge costs
+            if costs changed
+                Km = Km + hueristic(slast, start)
+                start_last = start
+                for all directed edges (u to v) which changed edge costs
+                    update the edge cost cost_from(u, v)
+                    updatevertex(v)
+                computeshortestpath()
+
+
+Again, this code is slightly modified from Sven Koenig and Maxim Lkhachev's paper D*lite (Fast replanning for navigation in unknown terrain, 2005)
  
 
 
