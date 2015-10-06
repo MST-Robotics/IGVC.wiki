@@ -176,5 +176,11 @@ if the current node is not the start node, set the right hand side value to the 
 in order to reset the value, we need to do two things
 first remove the node from the priority queue through a remove function, since u is not guaranteed to be at the top, simply popping the value will not work, a special function for removing the value is required (similar to what was needed in the previous algorithms, though I didn't mention it before).  Then we need to insert the value back in if the node back in with a new key if the value is not consistent. 
 
+LPA* however, while fixing some of the problems of Dijkstra's and A*, is not a very good algorithm for a robot on the move.  It focuses on a start and end point, then accounting for changes afterwards when a path has been found. The next step is to modify this algorithm for use in travel changes. 
+
+#Dstar lite
+
+ 
+
 
    
