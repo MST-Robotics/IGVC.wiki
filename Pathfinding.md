@@ -178,7 +178,7 @@ first remove the node from the priority queue through a remove function, since u
 
 LPA* however, while fixing some of the problems of Dijkstra's and A*, is not a very good algorithm for a robot on the move.  It focuses on a start and end point, then accounting for changes afterwards when a path has been found. The next step is to modify this algorithm for use in travel changes. 
 
-#Dstar lite
+#D* lite
 
 Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of LPA*, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating heuristics for each time edges change, heuristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
 
