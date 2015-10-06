@@ -138,7 +138,7 @@ The algorithm is as follows:
 	      PQ.add(u, calculatekey(u))
 
       function computeshortestpath()
-	  while(PQ.topkey < calculatekey(goal) or rhs(goal) != g(goal))
+	  while(PQ.topkey < calculatekey(goal) or rhs(goal) != g(goal)) // top key < goal key, or goal not consistent
 	      u = PQ.pop()
 	      if(g(u) > rhs(u))
 		  g(u) = rhs(u)
@@ -162,5 +162,19 @@ Psuedo code slightly modified from Sven Koeng, Maxim Likhachev, and David Furcy'
 
 The basic overview of the algorithm is very similar, but there are a few key differences.  One major difference is RHS value consideration of consistency (whether g(x) <, > or = to rhs(x)), another is the use of a key with two variables, this will be expanded upon later, but it is important to prioritize heuristic distances vs rhs value when deciding node priority. The steps are as follows
 
-Step 1: initialize the starting rhs value and g value (distance so far to current point along path from start to goal) for starting index to 0.  Initialize the priority queue and add the starting vertex with the approiate key
+Step 1: initialize the starting rhs value and g value (distance so far to current point along path from start to goal) for starting index to 0.  Initialize the priority queue and add the starting vertex with the appropriate key
+
+Step 2: continuously, while the top key in the PQ is less than the goal, or the goal node is not consistent, pop off the top value in the priority queue set it equal to the current node. Otherwise continue to step 4.  
+
+Step 3: if the current node is over consistent set g(current node) = rhs(current node), which is to say set g(x) to the smaller calculated path value, rhs(current node), and update all subsequent vertices.  Otherwise, if the node is under consistent or consistent reset g(current node) to infinity (unset or blocked) and update the vertex for all successors of the current node and the current node. return to step 2
+
+Step 4: if there are changes to edge cost, for all edges update the edge cost from u to v, and update the vertex(v)
+
+special note on how update vertex works
+
+if the current node is not the start node, set the right hand side value to the smallest cost path from any predecessor (or parent) to the current node 
+in order to reset the value, we need to do two things
+first remove the node from the priority queue through a remove function, since u is not guaranteed to be at the top, simply popping the value will not work, a special function for removing the value is required (similar to what was needed in the previous algorithms, though I didn't mention it before).  Then we need to insert the value back in if the node back in with a new key if the value is not consistent. 
+
+
    
