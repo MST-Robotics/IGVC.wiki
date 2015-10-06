@@ -185,8 +185,8 @@ Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Li
 Below is the pseudo code for the algorithm
 
     function calculatekey(vertex v)
-        key_pair.k1 = min(g(v), rhs(s)) + hueristic(start, s) + Km
-        key_pair.k2 = min(g(v), rhs(s))
+        key_pair.k1 = min(g(v), rhs(v)) + hueristic(start, v) + Km
+        key_pair.k2 = min(g(v), rhs(v))
         return key_pair
 
     function initialize()
@@ -277,4 +277,8 @@ if the current node is in the priority queue, remove, and if it is inconsistent,
 
 Calculatekey itself has also changed, but only mildly, instead of key.k1 being the minimum of g(u) and rhs(U) plus the heuristic value for u, it is the same but with the Km constant value added along with the heuristic. 
 
+Finally we have a algorithm that we can actually use for robotics, instead of precomputing a path from the start, you make assumptions about the path from the goal to the robots current position, which informs the robot about the shortest distances from adjacent positions to the goal.  an example of how this would work is first we get information of where we are and where the goal is.  In a square grid, where we can move in all eight cardinal/diagonal distances we assume we can only see the adjacent 8 positions and our own, so we have no idea if anything blocks us beyond our short sighted vision around our robot and past traversal.  We compute the shortest path based on where we know the goal is and move to the position adjacent to us with the smallest priority according to our priority queue. If we moved directly forward we would be able to see three new positions that we didn't have vision of before, this triggers a edge cost change and we update the corrisponding edges, and calculate the shortest path again, rinse and repeat the process.  With D* we can finally navigate our robot in unknown terrain. There is just one tiny problem.
 
+#Field D* lite
+
+Unfortunately our robot can only traverse graphs with discrete nodes, if we want to make our robot travel in the real world we will have to descretize our map, our world, and when actually traversing the world we will have to move and treat the world like it is a series of grid tiles or another conceptualization of a descretized unit movement system. We need an algorithm that can deal with non discrete terrain and pathfinding, something that can work in the real world, this is where Field D*, which uses D* lite as its framework, comes in. 
