@@ -114,7 +114,7 @@ The algorithm is as follows:
 
      
     function calculatekey(vertex v)
-        key_pair.k1 = min(g(v), rhs(v) + hueristic(v, goal))
+        key_pair.k1 = min(g(v), rhs(v)) + hueristic(v, goal)
         key_pair.k2 = min(g(v), rhs(v))
         return key_pair
 
@@ -185,7 +185,7 @@ Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Li
 Below is the pseudo code for the algorithm
 
     function calculatekey(vertex v)
-        key_pair.k1 = min(g(v), rhs(s) + hueristic(start, s) + Km)
+        key_pair.k1 = min(g(v), rhs(s)) + hueristic(start, s) + Km
         key_pair.k2 = min(g(v), rhs(s))
         return key_pair
 
@@ -246,6 +246,35 @@ Below is the pseudo code for the algorithm
 
 Again, this code is slightly modified from Sven Koenig and Maxim Lkhachev's paper D*lite (Fast replanning for navigation in unknown terrain, 2005)
  
+The steps of the pseudo code are as follows:
+
+Step 1: initialize the last starting position, and initialize the Km value and rhs value to zero for the goal node, and g(goal) to infinity, then add the node to the priority queue.
+
+Step 2: while the top key of the priority queue is less than the key for the starting position, or  the starting node is not consistent, 
+
+old key = priority queue top key, 
+pop the priority queue and set that to the current value
+if the old key is smaller than the new calculation for the current node, the node is inconsistent, and thus needs to be re-inserted
+else if the current node is over-consistent, set g(u) = rhs(u), and update the vertex of all parent nodes from current node
+otherwise reset g(u) and for all predecessors of u and u itself update the vertex. 
+
+Step 3, while our starting position is not the goal node, 
+
+start = the minimum of all (c(start, successors) + g(successors))    
+move to start
+if graph now has changed edge cost
+km += heuristic(last start, start), necessary to account for new edge changes and make sure that priority order is maintained for proper priorities when it is used in calculatekey() where it is used in the first part of the key.
+start last = start
+
+for all edges u,v, which changed edge costs, update the costs c(u,v), and update the vertex u.
+
+compute the shortest path (step 2) and return to the beginning of step 3
+
+Updatevertex has been changed to reflect the change in reference for hueristics (from goal to start instead of the opposite) updatevertex is now outlined below
+
+if the current node is not the goal, RHS of the current node is now the minimum of (cost from current node to successor + g(successor)
+if the current node is in the priority queue, remove, and if it is inconsistent, re-insert the node in with the new calculated key.
+
+Calculatekey itself has also changed, but only mildly, instead of key.k1 being the minimum of g(u) and rhs(U) plus the heuristic value for u, it is the same but with the Km constant value added along with the heuristic. 
 
 
-   
