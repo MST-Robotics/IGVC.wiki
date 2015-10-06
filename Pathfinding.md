@@ -114,8 +114,8 @@ The algorithm is as follows:
 
      
     function calculatekey(vertex v)
-        key_pair.k1 = min(g(v), rhs(s) + hueristic(v, goal))
-        key_pair.k2 = min(g(v), rhs(s))
+        key_pair.k1 = min(g(v), rhs(v) + hueristic(v, goal))
+        key_pair.k2 = min(g(v), rhs(v))
         return key_pair
 
     function initialize()
@@ -142,12 +142,12 @@ The algorithm is as follows:
             u = PQ.pop()
             if(g(u) > rhs(u))
                 g(u) = rhs(u)
-                for all successors v of u
-                    updatevertex(v)
+                for all successors s' of u
+                    updatevertex(s')
             else
                 g(u) = INF
-                for all successors v of u and u itself
-                    updatevertex(v)
+                for all successors s' of u and u itself
+                    updatevertex(s')
 		      
     function main()
         initialize()
@@ -180,7 +180,7 @@ LPA* however, while fixing some of the problems of Dijkstra's and A*, is not a v
 
 #Dstar lite
 
-Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of LPA*, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating huerstics for each time edges change, hueristics are added to newly calculated keys. 
+Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of LPA*, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating huerstics for each time edges change, hueristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
 
 Below is the psuedo code for the algorithm
 
