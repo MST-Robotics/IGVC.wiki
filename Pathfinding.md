@@ -285,7 +285,13 @@ Unfortunately our robot can only traverse graphs with discrete nodes, if we want
 
 Field Dstar focuses on using the properties of linear interpolation to create a better approximation of paths along descritized grid interpretations of the world the robot lives in. 
 
+
+
 Algorithm below
 
 Psuedo code slightly modified from Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
 and Replanner
+
+
+@TODO explain rest of field D*
+
