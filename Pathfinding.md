@@ -281,7 +281,7 @@ Finally we have a algorithm that we can actually use for robotics, instead of pr
 
 #Field D* lite
 
-Unfortunately our robot can only traverse graphs with discrete nodes, if we want to make our robot travel in the real world we will have to discretize our map, our world, and when actually traversing the world we will have to move and treat the world like it is a series of grid tiles or another conceptualization of a discrete unit movement system. We need an algorithm that can deal with non discrete terrain and path-finding, something that can work in the real world, this is where Field Dstar, which uses Dstar lite as its framework, comes in. 
+Unfortunately our robot can only traverse graphs with discrete nodes, if we want to make our robot travel in the real world we will have to discretize our map, our world, and when actually traversing the world we will have to move and treat the world like it is a series of grid tiles or another conceptualization of a discrete unit movement system. We need an algorithm that can deal with non discrete terrain with better approximations, something that can work in the real world, this is where Field Dstar, which uses Dstar lite as its framework, comes in. 
 
 Field Dstar focuses on using the properties of linear interpolation to create a better approximation of paths along discrete grid interpretations of the world the robot lives in. It is a compromise between the accuracy of fully continuous navigation calculation and the speed at which approximating our world with grid nodes provides us. 
 
