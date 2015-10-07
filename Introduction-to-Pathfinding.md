@@ -1,6 +1,6 @@
 #Introduction
 
-In this section we will go over pathfinding for our robot, and in particular how Dstar Lite works. In order to do this, for those who have yet to have taken Algorithms, we will have to introduce other algorithms and concepts first.
+In this section we will go over pathfinding for our robot, and in particular how Dstar Lite works. In order to do this, for those who have not yet taken Algorithms, we will have to introduce some other algorithms and concepts first.
 
 #Dijkstra’s Algorithm
 
@@ -10,7 +10,7 @@ Dijkstra’s Algorithm is a **SSSP** algorithm, or Single Source Shortest Path, 
 
         dist[source] = 0                  // Distance from source to source
         parents[source] = undefined            
-        PQ.add(source, dist[source])
+        PQ.add(source, dist[source])      // PQ is a priority queue
 
         while PQ is not empty:
           u = PQ.pop()  // Source node in first case
@@ -35,13 +35,13 @@ Slightly modified from wikipedia https://en.wikipedia.org/wiki/Dijkstra%27s_algo
 
 step 1: initialize distance for source node in graph, initialize a [priority queue](https://en.wikipedia.org/wiki/Priority_queue) (PQ) and add the source node to it
 
-step 2: take the pop off the item with the minimum distance in the priority queue, if empty return the set of distances calculated, and parents
+step 2: pop off the item with the minimum distance in the priority queue, if the priority queue is empty return the set of distances calculated, and parents
 
 step 3: for each of the connected nodes still inside in the priority queue, calculate the path cost (cost so far and the cost from the parent node u to child v), if no more children return to step 2
 
 step 4: if the new cost calculated is smaller than the cost currently logged, remove that item from the priority queue if it exists, and add the node with the new key (path cost) and return to step 3
 
-Dijkstra's however, is not great for real time path-finding, IE path-finding required to be calculated continuously over the course of the run-time of a program with the possibility of new information given (such as autonomous navigation).  In order to be useful for real time applications, we will need to add more parameters to our function, adding a "destination" parameter and stopping computation will help, however the run time complexity remains the same, if your destination is far enough away, for example, if your source and destination are on opposite corners on a uniform weighted square grid, the above function would end up taking the same amount of time as the destination modified function. To significantly reduce the cost for real time applications, we can add another variable for the priority queue key, called a heuristic. 
+Dijkstra's however, is not great for real time path-finding, i.e. path-finding required to be calculated continuously over the course of the run-time of a program with the possibility of new information given (such as autonomous navigation).  In order to be useful for real time applications, we will need to add more parameters to our function, adding a "destination" parameter and stopping computation will help, however the run time complexity remains the same, if your destination is far enough away. For example, if your source and destination are on opposite corners on a uniform weighted square grid, the above function would end up taking the same amount of time as the destination modified function. To significantly reduce the cost for real time applications, we can add another variable for the priority queue key, called a heuristic. 
 
 #A*
 
