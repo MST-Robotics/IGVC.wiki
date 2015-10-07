@@ -325,8 +325,56 @@ Because of our approximations with linear interpolation, where at least one of t
 Choosing the right path is determined by the cost of traversal for c and b, and the difference between the path costs for sx and sy, in our examples, s1 and s2. 
 
 We define f = g(s1) - g(s2), if f < 0, where the top node (s2) has a higher cost then our path goes along the x axis to s1 the cost being minimum of (c, b)(due to the edge cost we discussed earlier) + g(s1)
-if f = b, or the difference between the cost of s1 and s2  is the same as the cost of traversal for b, 
+if f = b, or the difference between the cost of s1 and s2  is the same as the cost of traversal for b, the cost of using part of the bottom edge is the same as using none of the bottom edge since the traversal cost ends up being the same from node to node. 
+
+Ferguson and Stentz derive the following equation for that situation 
+creating a new variable, k, which is equivalent to k = f = b
+the cost of the path through edge s1 to s2 is now (c)sqrt(1+y^2) + k(1-y) + g(s2)
+
+the derivative with respect to y becomes sqrt(k2/(c^2 - k^2)) = y'
+
+if f < b, then the cost is simply cheaper to traverse accross the edge s1 to s2, if f > b, then the bottom edge is used, resulting in the cost path through edge equation changing variables, k is swapped with b and the derivative becomes y' = 1-x'. 
+
+With these foundations we can finally construct our computecosts function
+
+      function computecost(s, sa, sb) //assuming unit cost of one, where one is here replace with
+      //your grid unit costs, and multiply the derivative accordingly. 
+          if(sa is the diagonal neighbour of s)
+              s1 = sb
+              s2 = sa
+           else
+              s1 = sa
+              s2 = sb
+        c is the centre cell, ie the cell with corner nodes s, the current node, s1, s2
+        b is the opposite cell, ie the cell bellow or above with nodes s and s1 but not s2
+        if(min(c,b) = INF) // unset or blocked
+            cost_s = INF
+        else if( g(s1) <= g(s2))
+            cost_s = min(c,b) + g(s1) //no point in continuing, going in-between the nodes gives
+            //no useful advantage
+        else
+            f = g(s1) - g(s2)
+            if(f <= b) //following our discussion of f, k and b, if the path with b, the bottom/top cell 
+            //is too much
+                if(c <= f) //if the cost of going through c is less than going through the edge itself
+                //we end up just going to s2
+                    cost_s = (c)sqrt(2) + g(s2)  //traversing across diagonal, hence multiplication of 
+                    //centre cell cost times the sqrt(2), heading to g(s2)
+                else
+                    y = min(f/(sqrt(c^2 - f^2)), 1) //chose the derivative or one
+                    cost_s = (c)sqrt(1+y^2) + (f)(1-y) + g(s2)
+            else
+                if(c <= b)
+                    cost_s = (c)sqrt(s) + g(s2)
+                else
+                    x = 1 - min(b/sqrt(c^2 - b^2), 1) //chose the b-swapped derivative or one
+                    cost_s = c sqrt(1 + (1-z)^2) + (b)(x) + g(s2)
+        return cost_s;
 
 
-@TODO explain rest of field D*
+ To implement this, we need only to replace the cost function (g(x) + cost from (x to x')) with this new cost function, and then update the traversal costs on corners with update vertex instead of the centers which are no longer the nodes. 
+
+
+With this we will finally be able to create efficient paths with navigation code using Dstar lite, paths that tend to avoid Manhattan distance style traversal and inefficient turning in routes.  There are other algorithms that further advance robotic path-finding beyond this, or are simply different the end algorithm this page leads to, however field D* has been used in large amounts of autonomous vehicals in the past, vehicles you can see showcased in *Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
+and Replanner*.  
 
