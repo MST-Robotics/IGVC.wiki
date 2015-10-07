@@ -281,18 +281,15 @@ Finally we have a algorithm that we can actually use for robotics, instead of pr
 
 #Field D* lite
 
-Unfortunately our robot can only traverse graphs with discrete nodes, if we want to make our robot travel in the real world we will have to descretize our map, our world, and when actually traversing the world we will have to move and treat the world like it is a series of grid tiles or another conceptualization of a descretized unit movement system. We need an algorithm that can deal with non discrete terrain and pathfinding, something that can work in the real world, this is where Field Dstar, which uses Dstar lite as its framework, comes in. 
+Unfortunately our robot can only traverse graphs with discrete nodes, if we want to make our robot travel in the real world we will have to discretize our map, our world, and when actually traversing the world we will have to move and treat the world like it is a series of grid tiles or another conceptualization of a discrete unit movement system. We need an algorithm that can deal with non discrete terrain and path-finding, something that can work in the real world, this is where Field Dstar, which uses Dstar lite as its framework, comes in. 
 
-Field Dstar focuses on using the properties of linear interpolation to create a better approximation of paths along descritized grid interpretations of the world the robot lives in. 
-
-
+Field Dstar focuses on using the properties of linear interpolation to create a better approximation of paths along discrete grid interpretations of the world the robot lives in. It is a compromise between the accuracy of fully continuous navigation calculation and the speed at which approximating our world with grid nodes provides us. 
 
 Algorithm below
-
-Psuedo code slightly modified from Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
+Pseudo code, formulas and definitions slightly modified from Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
 and Replanner
 
-First some definitions
+First some definitions and calculations needed to paste together the pseudo code
 node s, is a node that lies on the cross-section of four square grid tiles, as do all nodes in this method
 
 edges are defined as the real square edges connecting two corners, the costs of these edges are determined by the minimum traversal costs of the two adjacent cells. 
@@ -308,7 +305,7 @@ Sy is a point living on the edge between a sx and sy pair, for example s1 and s2
 
 Y is the distance from s1 to Sy
 
-UNIT = the length of a cell side, unit cells are presumed to be one long, typical for descritized terrain 
+UNIT = the length of a cell side, unit cells are presumed to be one long, typical for discrete terrain 
 
 g(Sy) = (Y)g(s2) + (UNIT - Y) g(s1)
 In other words the distance for Sy is the distance between s1 and s2, multiplied by the node distance for s2, adding (UNIT-Y) multiplied by the node distance for s1.
