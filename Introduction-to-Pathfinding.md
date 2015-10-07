@@ -290,6 +290,7 @@ Pseudo code, formulas and definitions slightly modified from Dave Ferguson and A
 and Replanner
 
 First some definitions and calculations needed to paste together the pseudo code
+
 node s, is a node that lies on the cross-section of four square grid tiles, as do all nodes in this method
 
 edges are defined as the real square edges connecting two corners, the costs of these edges are determined by the minimum traversal costs of the two adjacent cells. 
