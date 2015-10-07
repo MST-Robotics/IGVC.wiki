@@ -292,6 +292,41 @@ Algorithm below
 Psuedo code slightly modified from Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
 and Replanner
 
+First some definitions
+node s, is a node that lies on the cross-section of four square grid tiles, as do all nodes in this method
+
+edges are defined as the real square edges connecting two corners, the costs of these edges are determined by the minimum traversal costs of the two adjacent cells. 
+
+sx->sy is the edge composed of two adjacent nodes neighboring s, ie if s is in the cross section of four squares, there are eight possible sn nodes, but any sx and sy pair would appear as sn, sn+1, for example, s1, s2 or s3, s4.
+
+c is the center cell, or the cell in which the sx->sy pairs define an edge for.
+b is the bottom cell, or the cell opposite to the c cell, either bottom or top. 
+
+g(x), like defined previously is the minimum of (cost of path between(x to x predecessor) + g(x predecessor)
+
+Sy is a point living on the edge between a sx and sy pair, for example s1 and s2
+
+Y is the distance from s1 to Sy
+
+UNIT = the length of a cell side, unit cells are presumed to be one long, typical for descritized terrain 
+
+g(Sy) = (Y)g(s2) + (UNIT - Y) g(s1)
+In other words the distance for Sy is the distance between s1 and s2, multiplied by the node distance for s2, adding (UNIT-Y) multiplied by the node distance for s1.
+
+To calculate the cell costs given this interpolation we can use the function below
+x here is a number from 0 to UNIT which represents distance traveled along the x axis edge before cutting across the center node to reach y, a number from 0 to UNIT, which is where the line intersects on the y axis edge. 
+
+for all x and y, mininum of( bx + c * sqrt((1-x)^2 + y^2) + y*g(s2) + (1-y)g(s1))
+
+with linear interpolation we force the minimum x and y that satisfy the above equation to be either 0 or 1 for at least one of the pair. cutting across diagonal in the center cell will result in a x = 0, and y = 1, crossing from corner to corner, and if nothing passes through the center y = 0 and the path will be along the x axis. 
+
+Because of our approximations with linear interpolation, where at least one of the x and y values needs to be zero or one, it forces the types of paths from s through edge s1,s2 or sx,sy to be either directly along the bottom edge (x = 1, y = 0), go straight and then to the top corner, s2 (x = n, y  = 1), or straight diagonally across from s to s2 (x = 0, y = 1), x = 0 and y = 0 work, but don't make physical sense in our situation, similarly with x = 1 and y = 1, where a diagonal would make sense. 
+
+Choosing the right path is determined by the cost of traversal for c and b, and the difference between the path costs for sx and sy, in our examples, s1 and s2. 
+
+We define f = g(s1) - g(s2), if f < 0, where the top node (s2) has a higher cost then our path goes along the x axis to s1 the cost being minimum of (c, b)(due to the edge cost we discussed earlier) + g(s1)
+if f = b, or the difference between the cost of s1 and s2  is the same as the cost of traversal for b, 
+
 
 @TODO explain rest of field D*
 
