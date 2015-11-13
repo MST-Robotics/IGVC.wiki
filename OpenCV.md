@@ -8,7 +8,7 @@ Title: Adding (blending) two images using OpenCV
 Title: Basic Drawing
 
 Do all of the tutorials above the line, and at least 4 of the tutorials below 
-==================================================
+
 
 Image Processing
 Title: Making your own linear filters!
