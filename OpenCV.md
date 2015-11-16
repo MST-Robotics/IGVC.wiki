@@ -1,3 +1,9 @@
+# Installation
+OpenCV is a huge open source vision library with extensive documentation and amazing support.  It will be used throughout this repository.  
+
+ROS has a robust library which helps to integrate with opencv called cv_bridge.  This is documented on the [ros wiki](http://wiki.ros.org/vision_opencv).  To install this package run `sudo apt-get install ros-indigo-cv-bridge`.
+
+# Relevant Tutorials
 Main Link to all tutorials
 
 Core Functionality
