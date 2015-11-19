@@ -9,7 +9,7 @@ This should install the supported version for indigo and should allow you to run
 
 # IGVC Simulator Setup
 In order to run the IGVC simulations you will need a couple of extra packages.  Please run the following command in a terminal:
-'sudo apt-get install ros-indigo-hector-gazebo-plugins ros-indigo-gazebo-plugins ros-indigo-tf`
+`sudo apt-get install ros-indigo-hector-gazebo-plugins ros-indigo-gazebo-plugins ros-indigo-tf`
 
 This should install all the packages you need to run the simulation.  The hector-gazebo-plugins package provides support for gps in simulation while the gazebo-plugins provide support for the lidar, camera, imu, drive controller and more.
 
