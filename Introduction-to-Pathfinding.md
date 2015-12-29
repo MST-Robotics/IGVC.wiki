@@ -45,7 +45,7 @@ Dijkstra's however, is not great for real time path-finding, i.e. path-finding r
 
 #A*
 
-A* is a modification of Dijkstra’s algorithm that in addition to the distance so far from previous nodes, takes into consideration something called a heuristic to determine which node to select for a path.  A heuristic in our case is an additional piece of information that takes inconsideration some sort of estimation of the path from node A to B before we've reached our goal, for example, in a square grid we may choose to traverse paths in the direction closest to the straight line path from the current node to the goal.  In Dijkstra's, path cost was merely the cost so far to go to the current node, in A* it changes to g(x), the current cost of getting to the given node, + h(x), the cost of getting to that node plus the heuristic function.  In the previous example for a heuristic, an example of h(x) might be h(x) = sqrt((x2-x1)^2 + (y2 + y1)^2)(C), where x1 and y1 are the current node coordinates and x2 and y2 are the goal node coordinates and C is some constant to multiply the distance formula by to modify its bias (how much the heuristic influences its nodes priority key in the priority queue). Because A* is only concerned with a start and goal point, it no longer qualifies for finding the answer to SSSP problems with out constant multiplication (IE you run A* for a bunch of nodes) and thus from now on none of the rest of the algorithms mentioned are considered Single Source Shortest Path algorithms.
+A* is a modification of Dijkstra’s algorithm that in addition to the distance so far from previous nodes, takes into consideration something called a heuristic to determine which node to select for a path.  A heuristic in our case is an additional piece of information that takes into consideration an estimation of the path from node A to B before we've reached our goal, for example, in a square grid we may choose to traverse paths in the direction closest to the straight line path from the current node to the goal.  In Dijkstra's, path cost was merely the cost so far to go to the current node, in A* it changes to g(x), the current cost of getting to the given node, + h(x), the cost of getting to that node plus the heuristic function.  In the previous example for a heuristic, an example of h(x) might be h(x) = sqrt((x2-x1)^2 + (y2-y1)^2)*(C), where x1 and y1 are the current node coordinates and x2 and y2 are the goal node coordinates and C is some constant to multiply the distance formula by to modify its bias (how much the heuristic influences its nodes priority key in the priority queue). Because A* is only concerned with a start and goal point, it no longer qualifies for finding the answer to SSSP problems with out constant multiplication (IE you run A* for a bunch of nodes) and thus from now on none of the rest of the algorithms mentioned are considered Single Source Shortest Path algorithms.
 
 The psuedo code for A* is as follows. 
 
@@ -87,13 +87,13 @@ The psuedo code for A* is as follows.
         total_path.append(current)
     return total_path
 
-Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm. The algorithm follows Dijkstra's with slight modifications of A: stopping once the goal has been found, and B: implementing an additional weight to the priority queue with the heuristic, as explained above, instead of merely using distance costs, f_score, distance cost + heuristic prediction is factored in.  In addition, a new function that takes in the parents[] array, reconstruct_path, creates a new path by using the goal with the previous shortest path parent. 
+Slightly modified from wikipedia https://en.wikipedia.org/wiki/A*_search_algorithm. The algorithm follows Dijkstra's with the slight modifications of A: stopping once the goal has been found, and B: implementing an additional weight to the priority queue with the heuristic, as explained above, instead of merely using distance costs, f_score, distance cost + heuristic prediction is factored in.  In addition, a new function that takes in the parents[] array, reconstruct_path, creates a new path by using the goal with the previous shortest path parent. 
 
 But what happens with A* graphs that can change through out the life time of the program (for example, an obstacle has been suddenly put in a robots way)? In order to deal with this we need to introduce a new concept, a RHS value. 
 
 #Life Long Planning A*
 
-Life long planning is a modification of A* by taking into effect a new concept around distances from parent to child nodes.  This value, the RHS value or right hand side value, is essentially only a different conceptualization of the distance so far to a parent node, and the distance between a parent and a child. With RHS we introduce the new idea of **inconsistencies**.  The idea is that g(x) = path_cost_parent + cost_from_parent_to_x, and rhs(x) = g(x') + cost_from_parent_to_x, where x' is the parent and should be the pas cost parent. In most situations rhs(x) = g(x) and there for is **locally consistent**, but if the path changes dynamically? 
+Life long planning A* (LPA*) modifies A* by taking into account a new parameter of distances from parent to child nodes.  This value, the RHS value or right hand side value, is essentially only a different conceptualization of the distance so far to a parent node, and the distance between a parent and a child. With RHS we introduce the new idea of **inconsistencies**.  The idea is that g(x) = path_cost_parent + cost_from_parent_to_x, and rhs(x) = g(x') + cost_from_parent_to_x, where x' is the parent and should be the pas cost parent. In most situations rhs(x) = g(x) and there for is **locally consistent**, but if the path changes dynamically? 
 
 here is an example situation
    
@@ -180,7 +180,7 @@ LPA* however, while fixing some of the problems of Dijkstra's and A*, is not a v
 
 #D* lite
 
-Dstar lite is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of life long planning A star, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating heuristics for each time edges change, heuristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
+Dstar lite (D* lite) is a direct modification of LPA*, created by Sven Koenig and Maxim Likhachev.  There a few major differences Dstar lite implement on top of life long planning A star, first the start node becomes the current node as the robot or entity advances a long the path, instead of recalculating heuristics for each time edges change, heuristics are added to newly calculated keys. Additionally, g(x), the distance for a given node is no longer in terms of start distance, but instead from goal distance, in particular, from the goal to the current node, this causes virtually all references to predecessors, start, and goal nodes to be swapped with their appropriate opposites (goal to start, or predecessor to successor) 
 
 Below is the pseudo code for the algorithm
 
@@ -270,14 +270,14 @@ for all edges u,v, which changed edge costs, update the costs c(u,v), and update
 
 compute the shortest path (step 2) and return to the beginning of step 3
 
-Updatevertex has been changed to reflect the change in reference for hueristics (from goal to start instead of the opposite) updatevertex is now outlined below
+Updatevertex has been changed to reflect the change in reference for heuristics (from goal to start instead of the opposite) updatevertex is now outlined below
 
 if the current node is not the goal, RHS of the current node is now the minimum of (cost from current node to successor + g(successor)
 if the current node is in the priority queue, remove, and if it is inconsistent, re-insert the node in with the new calculated key.
 
-Calculatekey itself has also changed, but only mildly, instead of key.k1 being the minimum of g(u) and rhs(U) plus the heuristic value for u, it is the same but with the Km constant value added along with the heuristic. 
+Calculatekey itself has also changed, but only slightly, instead of key.k1 being the minimum of g(u) and rhs(U) plus the heuristic value for u, it is the same but with the Km constant value added along with the heuristic. 
 
-Finally we have a algorithm that we can actually use for robotics, instead of precomputing a path from the start, you make assumptions about the path from the goal to the robots current position, which informs the robot about the shortest distances from adjacent positions to the goal.  an example of how this would work is first we get information of where we are and where the goal is.  In a square grid, where we can move in all eight cardinal/diagonal distances we assume we can only see the adjacent 8 positions and our own, so we have no idea if anything blocks us beyond our short sighted vision around our robot and past traversal.  We compute the shortest path based on where we know the goal is and move to the position adjacent to us with the smallest priority according to our priority queue. If we moved directly forward we would be able to see three new positions that we didn't have vision of before, this triggers a edge cost change and we update the corrisponding edges, and calculate the shortest path again, rinse and repeat the process.  With D* we can finally navigate our robot in unknown terrain. There is just one tiny problem.
+Finally we have a algorithm that we can actually use for robotics, instead of precomputing a path from the start, you make assumptions about the path from the goal to the robots current position, which informs the robot about the shortest distances from adjacent positions to the goal.  an example of how this would work is first we get information of where we are and where the goal is.  In a square grid, where we can move in all eight cardinal/diagonal distances we assume we can only see the adjacent 8 positions and our own, so we have no idea if anything blocks us beyond our short sighted vision around our robot and past traversal.  We compute the shortest path based on where we know the goal is and move to the position adjacent to us with the smallest priority according to our priority queue. If we moved directly forward we would be able to see three new positions that we didn't have vision of before, this triggers a edge cost change and we update the corresponding edges, and calculate the shortest path again, rinse and repeat the process.  With D* we can finally navigate our robot in unknown terrain. There is just one tiny problem.
 
 #Field D* lite
 
@@ -289,7 +289,7 @@ Algorithm below
 Pseudo code, formulas and definitions slightly modified from Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
 and Replanner
 
-First some definitions and calculations needed to paste together the pseudo code
+First some definitions and calculations are needed to paste together the pseudo code
 
 node s, is a node that lies on the cross-section of four square grid tiles, as do all nodes in this method
 
@@ -373,6 +373,5 @@ With these foundations we can finally construct our computecosts function
  To implement this, we need only to replace the cost function (g(x) + cost from (x to x')) with this new cost function, and then update the traversal costs on corners with update vertex instead of the centers which are no longer the nodes. 
 
 
-With this we will finally be able to create efficient paths with navigation code using Dstar lite, paths that tend to avoid Manhattan distance style traversal and inefficient turning in routes.  There are other algorithms that further advance robotic path-finding beyond this, or are simply different the end algorithm this page leads to, however field D* has been used in large amounts of autonomous vehicles in the past, vehicles you can see showcased in *Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
+With this we will finally be able to create efficient paths with navigation code using Dstar lite, paths that tend to avoid Manhattan distance style traversal and inefficient turning in routes.  There are other algorithms that further advance robotic path-finding beyond this, or are simply different than the end algorithm this page leads to, however field D* has been used in multiple autonomous vehicles in the past, vehicles you can see showcased in *Dave Ferguson and Anthony Stentz's Dstar: An Interpolation-based Path Planner
 and Replanner*.  
-
