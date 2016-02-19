@@ -41,3 +41,9 @@ Follow the instructions at this link to get ROS properly working with Arduino, t
 http://wiki.ros.org/rosserial_arduino/Tutorials/Arduino%20IDE%20Setup
 
 Thats it, You should be ready to go
+
+If you receive a permission denied when trying to upload in ubuntu please add your user to the dialout group using the following command:
+
+`sudo usermod -a -G dialout "user"
+
+where user is the name of your user in ubuntu.
