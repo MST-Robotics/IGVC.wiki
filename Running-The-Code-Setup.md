@@ -8,4 +8,6 @@ roslaunch control robot.launch
 //running a package node
 rosrun [package] [node]
 //running navigation
-rosrun navigation navigation_node 
+rosrun navigation navigation_node
+//GDB usage
+rosrun --prefix 'gdb -ex run' navigation navigation_node
