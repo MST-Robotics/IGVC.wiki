@@ -48,3 +48,5 @@ Pseudo code is as follows
 		canny(source_edge, dest_edge)
 		image final = colors & dest_edge
 	}		
+
+With this we will hopefully have the edge or line segments that correspond to the white lines on the ground, but what happens when you have multiple sensing devices and multiple cameras?  Our project has just that problem.  The solution to having multi domain sensors it to perform projections, which is explained in part 2
