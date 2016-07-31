@@ -39,12 +39,12 @@ We can't just run an edge detector on a binary image however, otherwise it will 
 
 Psuedo code is as follows
 
-		image get_white_lines(image source)
-		{
-			colors = get_light_colors(source)
-			image source_edge = grayscale(source)
-			guassian_blur(source_edge)
-			image dest_edge(source_edge.dimensions)
-			canny(source_edge, dest_edge)
-			image final = colors & dest_edge
-		}		
+	image get_white_lines(image source)
+	{
+		colors = get_light_colors(source)
+		image source_edge = grayscale(source)
+		guassian_blur(source_edge)
+		image dest_edge(source_edge.dimensions)
+		canny(source_edge, dest_edge)
+		image final = colors & dest_edge
+	}		
