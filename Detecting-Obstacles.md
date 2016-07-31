@@ -12,7 +12,7 @@ Take a look at these examples:
 
 What a wimpy white line. 
 
-![](https://tse1.mm.bing.net/th?id=OIP.M4d182f4b3cb0e11747b1bc45e9ee8c57o0&pid=15.1)
+![](https://c1.staticflickr.com/3/2184/2245105112_d578685fc1_z.jpg?zz=1)
 
 and look at this one, even for a human it gets hard to tell what color the line is at the extremes of perspective. 
 
