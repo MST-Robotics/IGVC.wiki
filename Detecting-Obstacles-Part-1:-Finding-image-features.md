@@ -23,7 +23,7 @@ What that looks like in pseudo code is as follows.
     image get_light_colors(image source)
 	{	
 		image source_hsv = convert_to_hsv(source)
-                guassian_blur(source_hsv)
+		guassian_blur(source_hsv)
 		image dest_hsv(source_hsv.dimensions)
 		scalar min_bound(0, 0, 250)
 		scalar max_bound(0, 20, 255)
