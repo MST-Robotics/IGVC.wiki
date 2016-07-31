@@ -35,9 +35,9 @@ This will return an image which will have everything that was light colored in w
 
 This technique only works on binary images, luckily our dest_hsv image returns a binary image.  Before we run that however, it might be best to run an [edge detector](http://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/canny_detector/canny_detector.html).  Explaining the specifics of how this edge detector is out of the scope of this section, [however computerphile made a great video explaining the technique](https://www.youtube.com/watch?v=sRFM5IEqR2w).  All you need to know is that this will detect edges in the image, and any weird one off points will be ignored if they aren't edges. Again this returns a binary image.  What might do now is run a canny edge detector on our binary image, get a binary image back out and then run our line finding algorithm to find lines.  What will probably work better in practice is simply running the edge detector, and not using the line finder.  The detector will be able to follow curved lines better and if enough care has been done to remove junk artifacts (light reflecting off of grass etc) we shouldn't have a problem getting a binary representation of the white lines in the image. 
 
-We can't just run an edge detector on a binary image however, otherwise it will just return the edges we'll either just have to use the line finder or use the edge detector on the origional image (but greyscaled) and & it with the color filter. 
+We can't just run an edge detector on a binary image however, otherwise it will just return the edges we'll either just have to use the line finder or use the edge detector on the original image (but grey-scaled) and & it with the color filter. 
 
-Psuedo code is as follows
+Pseudo code is as follows
 
 	image get_white_lines(image source)
 	{
