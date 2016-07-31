@@ -38,12 +38,13 @@ This technique only works on binary images, luckily our dest_hsv image returns a
 We can't just run an edge detector on a binary image however, otherwise it will just return the edges we'll either just have to use the line finder or use the edge detector on the origional image (but greyscaled) and & it with the color filter. 
 
 Psuedo code is as follows
-	get_white_lines(image source)
-	{
-		colors = get_light_colors(source)
-		image source_edge = grayscale(source)
-		guassian_blur(source_edge)
-		image dest_edge(source_edge.dimensions)
-		canny(source_edge, dest_edge)
-		image final = colors & dest_edge
-	}	
+
+		image get_white_lines(image source)
+		{
+			colors = get_light_colors(source)
+			image source_edge = grayscale(source)
+			guassian_blur(source_edge)
+			image dest_edge(source_edge.dimensions)
+			canny(source_edge, dest_edge)
+			image final = colors & dest_edge
+		}		
