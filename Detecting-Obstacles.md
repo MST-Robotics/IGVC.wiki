@@ -12,7 +12,7 @@ Take a look at these examples:
 
 What a wimpy white line. 
 
-![](https://tse2.mm.bing.net/th?id=OIP.M7d317c0001b26a470b59101da402b99fo0&pid=15.1)
+![](https://tse1.mm.bing.net/th?id=OIP.M4d182f4b3cb0e11747b1bc45e9ee8c57o0&pid=15.1)
 
 and look at this one, even for a human it gets hard to tell what color the line is at the extremes of perspective. 
 
@@ -23,6 +23,7 @@ What that looks like in pseudo code is as follows.
     image get_light_colors(image source)
 	{	
 		image source_hsv = convert_to_hsv(source)
+                guassian_blur(source_hsv)
 		image dest_hsv(source_hsv.dimensions)
 		scalar min_bound(0, 0, 250)
 		scalar max_bound(0, 20, 255)
@@ -30,3 +31,4 @@ What that looks like in pseudo code is as follows.
 		return dest_hsv
 	}
 
+This will return an image which will have everything that was light colored in white.  This is great and all, but just because we know it is as light as our line should be doesn't mean we actually know what we found was a line, and while multiple Gaussian blurs can get rid of the one off bright spots, eventually you'll muddy the image enough you won't be able to figure out what the heck it is (and neither will the robot).  What we need is a way to detect if the color we are looking at is actually the type of object we want to avoid, IE a white line. Here is where a concept called [Hough Line Transform](http://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html).  I'll let the link explain most of it, but basically for each point x,y, check all possible lines that could go through it, 
